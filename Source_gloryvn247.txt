@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GloryVN Service — Hỗ trợ chơi game</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap">
+  <link rel="icon" type="image/jpeg" href="/static/img/Admin%20Logo.jpg">
+  <link rel="stylesheet" href="/static/css/style.css?v=1.0.4">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu chính">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon"><i class="fas fa-gem"></i></span>
+          <span class="logo-text">Glory<span class="logo-accent">VN</span></span>
+          <span class="logo-divider"></span>
+          <span class="logo-sub">SERVICE</span>
+        </div>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Đóng menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-section">
+          <span class="menu-section-title">MENU</span>
+          <nav class="menu-nav">
+            <a href="/" class="menu-item active" data-nav data-page="home">
+              <i class="fas fa-home"></i>
+              <span>Trang chủ</span>
+            </a>
+            <a href="/nap-tien" class="menu-item " data-nav data-page="nap-tien">
+              <i class="fas fa-wallet"></i>
+              <span>Nạp tiền</span>
+              <span class="badge badge-auto">Auto</span>
+            </a>
+            <a href="/don-hang" class="menu-item " data-nav data-page="orders">
+              <i class="fas fa-box"></i>
+              <span>Đơn hàng</span>
+            </a>
+            <a href="/lich-su-giao-dich" class="menu-item " data-nav data-page="history">
+              <i class="fas fa-history"></i>
+              <span>Lịch sử giao dịch</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="menu-section">
+          <span class="menu-section-title">DỊCH VỤ</span>
+          <nav class="menu-nav">
+            <a href="/dat-san-pham" class="menu-item " data-nav data-page="custom-order">
+              <i class="fas fa-cart-plus"></i>
+              <span>Đặt sản phẩm</span>
+              <span class="badge badge-hot">Hot</span>
+            </a>
+            <a href="/tai-xuong" class="menu-item" data-nav data-page="download">
+              <i class="fas fa-download"></i>
+              <span>Tải xuống</span>
+              <span class="badge badge-free">Free</span>
+            </a>
+            <a href="/lien-he" class="menu-item " data-nav data-page="contact">
+              <i class="fas fa-headset"></i>
+              <span>Liên hệ</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        
+        <div class="sidebar-auth">
+          <a href="/dang-nhap" class="sidebar-auth-btn login-btn">Đăng nhập</a>
+          <a href="/dang-ky" class="sidebar-auth-btn register-btn">Đăng ký</a>
+        </div>
+        
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+      <!-- TOP NAV -->
+      <header class="top-nav" id="top-nav">
+        <button class="hamburger" id="hamburger-btn" aria-label="Mở menu" type="button">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="search-box" role="search">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" id="search-input" placeholder="Tìm kiếm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
+        </div>
+        <div class="top-nav-right">
+          <button class="lang-btn" aria-label="Chọn ngôn ngữ">VN</button>
+          
+          <a href="/dang-nhap" class="top-auth-btn">Đăng nhập</a>
+          
+        </div>
+      </header>
+
+      <!-- ====== HOME PAGE ====== -->
+      <div class="dashboard page " id="page-home">
+
+
+        <section class="announcement-card" aria-label="Thông báo từ Admin">
+          <div class="announcement-header">
+            <img src="/static/img/Admin Logo.jpg" alt="Admin" class="announcement-avatar">
+            <div>
+              <div class="announcement-brand">
+                GloryVN Service
+                <i class="fas fa-check-circle verified-icon"></i>
+              </div>
+              <span class="announcement-date">28/6/2026</span>
+            </div>
+          </div>
+          <ul class="announcement-body">
+            
+            <li>GloryVN Service - Hệ thống dịch vụ hỗ trợ chơi game uy tín chất lượng.</li>
+            
+            <li>Chúng tôi cung cấp các giải pháp hỗ trợ kỹ thuật, tối ưu hệ thống và tư vấn cấu hình game.</li>
+            
+            <li>Hoàn toàn không can thiệp vào game, đảm bảo an toàn cho tài khoản và thiết bị của bạn.</li>
+            
+            <li>Mọi vấn đề cần hỗ trợ, liên hệ Admin qua trang Liên Hệ.</li>
+            
+          </ul>
+        </section>
+
+        <section class="stats-grid" aria-label="Thống kê tài khoản">
+          <div class="stats-card">
+            <div class="stats-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stats-value">0đ</div>
+            <div class="stats-label">Số dư</div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-icon"><i class="fas fa-shopping-bag"></i></div>
+            <div class="stats-value">0</div>
+            <div class="stats-label">Đơn hàng</div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-icon"><i class="fas fa-star"></i></div>
+            <div class="stats-value">Guest</div>
+            <div class="stats-label">Thành viên</div>
+          </div>
+        </section>
+
+
+
+
+        <section class="products-row products-row-premium" aria-label="DANH MỤC SẢN PHẨM">
+          <h3 class="section-title">
+            <i class="fas fa-store"></i>
+            DỊCH VỤ HỖ TRỢ
+            <span class="ai-badge"><i class="fas fa-robot"></i> AI</span>
+          </h3>
+          <div class="product-cards-premium">
+            
+            <article class="card-premium" data-product="KEY PANEL GLORY VN">
+              <!-- Image -->
+              <div class="img-wrap">
+                
+                <img src="/static/img/Panel.jpg" alt="Gói Hỗ Trợ Game PC" loading="lazy">
+                
+                <span class="stock-badge ">
+                  
+                  <span class="dot"></span> CÒN HÀNG
+                  
+                </span>
+              </div>
+
+              <!-- Tag -->
+              <div class="tag-badge">
+                <span class="dot"></span>
+                Hỗ Trợ PC
+              </div>
+
+              <!-- Title -->
+              <h2 class="card-title">Gói Hỗ Trợ Game PC</h2>
+
+              <!-- Features -->
+              <ul class="feature-list">
+                
+                <li><span class="check">✓</span> Hướng dẫn cài đặt game theo cấu hình máy</li>
+                <li><span class="check">✓</span> Tinh chỉnh đồ họa phù hợp từng dòng VGA</li>
+                <li><span class="check">✓</span> Fix lỗi giật lag, drop FPS khi chơi game</li>
+                <li><span class="check">✓</span> Hỗ trợ cài đặt driver VGA, DirectX, VCRedist</li>
+                <li><span class="check">✓</span> Tối ưu RAM, giải phóng bộ nhớ đệm</li>
+                <li><span class="check">✓</span> Hỗ trợ qua remote teamview/anydesk</li>
+                <li><span class="check">✓</span> Hotline hỗ trợ kỹ thuật 24/7</li>
+                <li><span class="check">✓</span> An toàn tuyệt đối cho máy tính</li>
+                
+              </ul>
+
+              <!-- Divider -->
+              <hr class="divider">
+
+              <!-- Stats -->
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>46</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>6</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>64</strong></span>
+                </div>
+              </div>
+
+              <!-- Price + Action -->
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">25.000đ - 1.250.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="KEY PANEL GLORY VN">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            <article class="card-premium" data-product="GLORYVN OPTIMIZER">
+              <!-- Image -->
+              <div class="img-wrap">
+                
+                <img src="/static/img/Optimize.jpg" alt="GloryVN Game Booster PC" loading="lazy">
+                
+                <span class="stock-badge ">
+                  
+                  <span class="dot"></span> CÒN HÀNG
+                  
+                </span>
+              </div>
+
+              <!-- Tag -->
+              <div class="tag-badge">
+                <span class="dot"></span>
+                Game Booster
+                
+              </div>
+
+              <!-- Title -->
+              <h2 class="card-title">GloryVN Game Booster PC</h2>
+
+              <!-- Features -->
+              <ul class="feature-list">
+                
+                <li><span class="check">✓</span> Tối ưu RAM, giải phóng bộ nhớ đệm</li>
+                <li><span class="check">✓</span> Tăng FPS game, giảm giật lag</li>
+                <li><span class="check">✓</span> Dọn dẹp file rác, temp, cache</li>
+                <li><span class="check">✓</span> Tinh chỉnh CPU/GPU cho hiệu năng cao nhất</li>
+                <li><span class="check">✓</span> Tự động tối ưu khi khởi động game</li>
+                <li><span class="check">✓</span> Fix lỗi giật lag, drop FPS</li>
+                <li><span class="check">✓</span> Giao diện thân thiện, dễ sử dụng</li>
+                <li><span class="check">✓</span> An toàn 100% cho máy tính, không virus</li>
+                
+              </ul>
+
+              <!-- Divider -->
+              <hr class="divider">
+
+              <!-- Stats -->
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>32</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>2</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>9</strong></span>
+                </div>
+              </div>
+
+              <!-- Price + Action -->
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">99.000đ - 250.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="GLORYVN OPTIMIZER">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            <article class="card-premium" data-product="GLORYVN NETCHEAT">
+              <!-- Image -->
+              <div class="img-wrap">
+                
+                <img src="/static/img/NetCheat.jpg" alt="Gói Hỗ Trợ Kỹ Thuật Mạng Máy Tính" loading="lazy">
+                
+                <span class="stock-badge ">
+                  
+                  <span class="dot"></span> CÒN HÀNG
+                  
+                </span>
+              </div>
+
+              <!-- Tag -->
+              <div class="tag-badge">
+                <span class="dot"></span>
+                Hỗ Trợ Mạng
+                
+              </div>
+
+              <!-- Title -->
+              <h2 class="card-title">Gói Hỗ Trợ Kỹ Thuật Mạng Máy Tính</h2>
+
+              <!-- Features -->
+              <ul class="feature-list">
+                
+                <li><span class="check">✓</span> Hỗ trợ cấu hình mạng cho chơi game</li>
+                <li><span class="check">✓</span> Fix lỗi lag mạng, mất kết nối game</li>
+                <li><span class="check">✓</span> Hướng dẫn cài đặt game online</li>
+                <li><span class="check">✓</span> Fix lỗi không vào được game</li>
+                <li><span class="check">✓</span> Hỗ trợ cài đặt driver, ứng dụng</li>
+                <li><span class="check">✓</span> Hỗ trợ kỹ thuật 24/7</li>
+                <li><span class="check">✓</span> Cập nhật phiên bản mới nhất</li>
+                <li><span class="check">✓</span> An toàn cho thiết bị</li>
+                
+              </ul>
+
+              <!-- Divider -->
+              <hr class="divider">
+
+              <!-- Stats -->
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>23</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>3</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>17</strong></span>
+                </div>
+              </div>
+
+              <!-- Price + Action -->
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">15.000đ - 475.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="GLORYVN NETCHEAT">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            <article class="card-premium" data-product="GLORYVN SMOOTH ANDROID">
+              <!-- Image -->
+              <div class="img-wrap">
+                
+                <img src="/static/img/Smooth.jpg" alt="Gói Cấu Hình Mượt Mà Android" loading="lazy">
+                
+                <span class="stock-badge ">
+                  
+                  <span class="dot"></span> CÒN HÀNG
+                  
+                </span>
+              </div>
+
+              <!-- Tag -->
+              <div class="tag-badge">
+                <span class="dot"></span>
+                Android
+                
+              </div>
+
+              <!-- Title -->
+              <h2 class="card-title">Gói Cấu Hình Mượt Mà Android</h2>
+
+              <!-- Features -->
+              <ul class="feature-list">
+                
+                <li><span class="check">✓</span> Tư vấn cấu hình Android chơi game mượt</li>
+                <li><span class="check">✓</span> Hướng dẫn tinh chỉnh đồ họa theo máy</li>
+                <li><span class="check">✓</span> Tối ưu cảm ứng, gyroscope</li>
+                <li><span class="check">✓</span> Giảm giật lag khi chơi game</li>
+                <li><span class="check">✓</span> Fix drop FPS</li>
+                <li><span class="check">✓</span> Hướng dẫn cài đặt game đúng cách</li>
+                <li><span class="check">✓</span> Không can thiệp vào game</li>
+                <li><span class="check">✓</span> An toàn cho thiết bị 100%</li>
+                
+              </ul>
+
+              <!-- Divider -->
+              <hr class="divider">
+
+              <!-- Stats -->
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>999999</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>1</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>20</strong></span>
+                </div>
+              </div>
+
+              <!-- Price + Action -->
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">150.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="GLORYVN SMOOTH ANDROID">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            <article class="card-premium" data-product="GLORYVN LIGHT ANDROID">
+              <!-- Image -->
+              <div class="img-wrap">
+                
+                <img src="/static/img/GLORYVN LIGHT ANDROID.png" alt="Gói Hỗ Trợ Game Android" loading="lazy">
+                
+                <span class="stock-badge ">
+                  
+                  <span class="dot"></span> CÒN HÀNG
+                  
+                </span>
+              </div>
+
+              <!-- Tag -->
+              <div class="tag-badge">
+                <span class="dot"></span>
+                Hỗ Trợ PC
+              </div>
+
+              <!-- Title -->
+              <h2 class="card-title">Gói Hỗ Trợ Game Android</h2>
+
+              <!-- Features -->
+              <ul class="feature-list">
+                
+                <li><span class="check">✓</span> Tối ưu tổng thể thiết bị Android</li>
+                <li><span class="check">✓</span> Dọn dẹp bộ nhớ, tăng tốc máy</li>
+                <li><span class="check">✓</span> Cân bằng nhiệt độ khi chơi game lâu</li>
+                <li><span class="check">✓</span> Ổn định khung hình, chống drop FPS</li>
+                <li><span class="check">✓</span> Hướng dẫn tinh chỉnh DPI, đồ họa</li>
+                <li><span class="check">✓</span> Tối ưu CPU/GPU/RAM</li>
+                <li><span class="check">✓</span> Tự động tối ưu khi khởi động game</li>
+                <li><span class="check">✓</span> An toàn cho thiết bị</li>
+                
+              </ul>
+
+              <!-- Divider -->
+              <hr class="divider">
+
+              <!-- Stats -->
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>999999</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>1</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>31</strong></span>
+                </div>
+              </div>
+
+              <!-- Price + Action -->
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">375.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="GLORYVN LIGHT ANDROID">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            <article class="card-premium" data-product="GLORYVN SUPER IOS">
+              <!-- Image -->
+              <div class="img-wrap">
+                
+                <img src="/static/img/GLORYVN SUPER IOS.png" alt="Gói Cao Cấp iOS" loading="lazy">
+                
+                <span class="stock-badge ">
+                  
+                  <span class="dot"></span> CÒN HÀNG
+                  
+                </span>
+              </div>
+
+              <!-- Tag -->
+              <div class="tag-badge">
+                <span class="dot"></span>
+                iOS
+                
+              </div>
+
+              <!-- Title -->
+              <h2 class="card-title">Gói Cao Cấp iOS</h2>
+
+              <!-- Features -->
+              <ul class="feature-list">
+                
+                <li><span class="check">✓</span> Tối ưu trải nghiệm game trên iOS</li>
+                <li><span class="check">✓</span> Cải thiện tốc độ phản hồi, cảm ứng</li>
+                <li><span class="check">✓</span> Trải nghiệm game mượt mà, loại bỏ giật lag</li>
+                <li><span class="check">✓</span> Duy trì FPS ổn định</li>
+                <li><span class="check">✓</span> Tối ưu CPU/GPU/RAM</li>
+                <li><span class="check">✓</span> Hướng dẫn tùy chỉnh đồ họa</li>
+                <li><span class="check">✓</span> Cân bằng nhiệt độ thiết bị</li>
+                <li><span class="check">✓</span> Bảo vệ thiết bị an toàn tuyệt đối</li>
+                
+              </ul>
+
+              <!-- Divider -->
+              <hr class="divider">
+
+              <!-- Stats -->
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>999999</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>1</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>24</strong></span>
+                </div>
+              </div>
+
+              <!-- Price + Action -->
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">575.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="GLORYVN SUPER IOS">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+          </div>
+        </section>
+
+        <section class="products-row dev-tools-row" aria-label="MÃ NGUỒN & TOOL DEV">
+          <h3 class="section-title">
+            <i class="fas fa-terminal"></i>
+            MÃ NGUỒN &amp; TOOL LẬP TRÌNH VIÊN
+            <span class="dev-badge"><i class="fas fa-code"></i> DEV</span>
+          </h3>
+          <div class="product-cards-premium">
+            
+            
+            <article class="card-premium" data-product="TRÍ TUỆ NHÂN TẠO NÂNG CAO">
+              <div class="img-wrap">
+                <img src="/static/img/AI.jpg" alt="Trí Tuệ Nhân Tạo Nâng Cao" loading="lazy">
+                <span class="stock-badge badge-new-product">
+                  <span class="dot"></span> MỚI · AI
+                </span>
+              </div>
+
+              <div class="tag-badge">
+                <span class="dot"></span> AI NÂNG CAO
+              </div>
+
+              <h4 class="card-title">Trí Tuệ Nhân Tạo Nâng Cao</h4>
+
+              <ul class="feature-list">
+                <li><span class="check">✓</span> AI Chat thông minh, trả lời câu hỏi đa lĩnh vực</li>
+                <li><span class="check">✓</span> Lập kế hoạch & xây dựng dự án cơ bản</li>
+                <li><span class="check">✓</span> Đọc & phân tích hình ảnh, tệp tin đa định dạng</li>
+                <li><span class="check">✓</span> Can thiệp mã nguồn, gợi ý sửa lỗi thông minh</li>
+                <li><span class="check">✓</span> Suy luận logic chuyên sâu, tối ưu giải pháp</li>
+                <li><span class="check">✓</span> Xây dựng dự án AI Agent tự động</li>
+                <li><span class="check">✓</span> Tích hợp đa nền tảng, hỗ trợ API</li>
+                <li><span class="check">✓</span> Bảo mật dữ liệu tuyệt đối, mã hóa đầu cuối</li>
+              </ul>
+
+              <hr class="divider">
+
+              <div class="stats-row">
+                <div class="stat-item">
+                  <i class="fas fa-boxes-stacked"></i>
+                  <span>Kho: <strong>999999</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-cube"></i>
+                  <span>Gói: <strong>3</strong></span>
+                </div>
+                <div class="stat-item">
+                  <i class="fas fa-chart-line"></i>
+                  <span>Đã bán: <strong>0</strong></span>
+                </div>
+              </div>
+
+              <div class="price-row">
+                <div>
+                  <div class="price-label">TỪ</div>
+                  <div class="price-value">250.000đ - 750.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="TRÍ TUỆ NHÂN TẠO NÂNG CAO">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            
+            
+            <article class="card-premium card-dev" data-product="OFFSET.CS">
+              <div class="img-wrap">
+                <img src="/static/img/Offset.jpg" alt="Offset.cs — Giá Trị Game &amp; Chức Năng" loading="lazy">
+                <span class="stock-badge badge-new-product">
+                  <span class="dot"></span> CODE
+                </span>
+              </div>
+
+              <span class="tag-badge">
+                <span class="dot"></span> C#
+              </span>
+
+              <h4 class="card-title">Offset.cs — Giá Trị Game &amp; Chức Năng</h4>
+
+              <ul class="feature-list">
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> File nguồn C# (.cs) — mã nguồn mở, dễ tùy chỉnh</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Đầy đủ offset entity, world, camera, vehicle</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Cập nhật theo từng phiên bản game mới nhất</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Tích hợp sẵn cấu trúc lớp, kế thừa clear</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Có sẵn hàm đọc/ghi memory cơ bản</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Phù hợp cho lập trình viên mod, cheat, tool</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Comment chi tiết từng dòng — dễ hiểu, dễ sửa</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Hỗ trợ kỹ thuật qua Telegram khi cần</li>
+                
+              </ul>
+
+              <hr class="divider">
+
+              <div class="price-row">
+                <div>
+                  <div class="price-label">GIÁ</div>
+                  <div class="price-value">70.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="OFFSET.CS">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            
+            
+            <article class="card-premium card-dev" data-product="BONES.CS">
+              <div class="img-wrap">
+                <img src="/static/img/Bone.jpg" alt="Bones.cs — Vị Trí Khung Xương" loading="lazy">
+                <span class="stock-badge badge-new-product">
+                  <span class="dot"></span> CODE
+                </span>
+              </div>
+
+              <span class="tag-badge">
+                <span class="dot"></span> C#
+              </span>
+
+              <h4 class="card-title">Bones.cs — Vị Trí Khung Xương</h4>
+
+              <ul class="feature-list">
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> File nguồn C# (.cs) — mã nguồn sạch, tối ưu</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Tọa độ bones chính xác: đầu, thân, tay, chân</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Hỗ trợ đầy đủ các chế độ trong game</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Có ví dụ tích hợp sẵn — chạy ngay không cần sửa</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Cấu trúc mảng bone index + tên trực quan</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Dễ dàng mở rộng thêm bones tùy chỉnh</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Tương thích với nhiều phiên bản game khác nhau</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Cập nhật định kỳ khi game có thay đổi</li>
+                
+              </ul>
+
+              <hr class="divider">
+
+              <div class="price-row">
+                <div>
+                  <div class="price-label">GIÁ</div>
+                  <div class="price-value">50.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="BONES.CS">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            
+            
+            <article class="card-premium card-dev" data-product="AIMCHINH CS">
+              <div class="img-wrap">
+                <img src="/static/img/AimMouse.jpg" alt="AimMouse AI — Tự Động Tính Toán Và Di Chuyển Chuột" loading="lazy">
+                <span class="stock-badge badge-new-product">
+                  <span class="dot"></span> CODE
+                </span>
+              </div>
+
+              <span class="tag-badge">
+                <span class="dot"></span> C#
+              </span>
+
+              <h4 class="card-title">AimMouse AI — Tự Động Tính Toán Và Di Chuyển Chuột</h4>
+
+              <ul class="feature-list">
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> File nguồn C# (.cs) — mã nguồn đầy đủ, dễ tích hợp</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Tự động phát hiện và kéo chuột đến vị trí đầu địch</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Sử dụng thuật toán AI nhận diện mục tiêu thông minh</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Không can thiệp vào bộ nhớ hay tiến trình game</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Hoạt động dựa trên phân tích màn hình và pixel</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Tùy chỉnh độ nhạy, tốc độ kéo, bán kính quét</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Chế độ lọc mục tiêu: ưu tiên kẻ địch gần nhất</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> An toàn tuyệt đối cho tài khoản, không sợ ban</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Có sẵn giao diện cấu hình đơn giản, trực quan</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Hỗ trợ đa màn hình và nhiều độ phân giải khác nhau</li>
+                
+              </ul>
+
+              <hr class="divider">
+
+              <div class="price-row">
+                <div>
+                  <div class="price-label">GIÁ</div>
+                  <div class="price-value">150.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="AIMCHINH CS">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            
+            
+            <article class="card-premium card-dev" data-product="BOT TELEGRAM TỰ ĐỘNG">
+              <div class="img-wrap">
+                <img src="/static/img/BotTele.jpg" alt="Bot Telegram — Bật Tắt Chức Năng Từ Xa Qua Internet" loading="lazy">
+                <span class="stock-badge badge-new-product">
+                  <span class="dot"></span> CODE
+                </span>
+              </div>
+
+              <span class="tag-badge">
+                <span class="dot"></span> BOT
+              </span>
+
+              <h4 class="card-title">Bot Telegram — Bật Tắt Chức Năng Từ Xa Qua Internet</h4>
+
+              <ul class="feature-list">
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Bật/tắt chức năng từ xa qua Telegram — mọi lúc, mọi nơi</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Không cần VPN hay mở port — hoạt động trực tiếp qua internet</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Ẩn danh khi không dùng, tránh lộ công cụ</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Phản hồi real-time — biết ngay trạng thái bật/tắt</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Kèm mã nguồn Python, dễ dàng nhúng vào tool</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Phân quyền — chỉ chủ sở hữu mới điều khiển được</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Nhẹ, chạy nền, không ngốn hiệu năng máy</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Hỗ trợ thiết lập chi tiết qua Telegram</li>
+                
+              </ul>
+
+              <hr class="divider">
+
+              <div class="price-row">
+                <div>
+                  <div class="price-label">GIÁ</div>
+                  <div class="price-value">120.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="BOT TELEGRAM TỰ ĐỘNG">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            
+            
+            <article class="card-premium card-dev" data-product="BOT DISCORD TỰ ĐỘNG">
+              <div class="img-wrap">
+                <img src="/static/img/BotDiscord.jpg" alt="Bot Discord — Bật Tắt Chức Năng Từ Xa Qua Internet" loading="lazy">
+                <span class="stock-badge badge-new-product">
+                  <span class="dot"></span> CODE
+                </span>
+              </div>
+
+              <span class="tag-badge">
+                <span class="dot"></span> BOT
+              </span>
+
+              <h4 class="card-title">Bot Discord — Bật Tắt Chức Năng Từ Xa Qua Internet</h4>
+
+              <ul class="feature-list">
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Bật/tắt chức năng từ xa qua Discord — Slash hoặc Text Chat</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Không cần VPN hay mở port — kết nối internet ổn định</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Ẩn danh tuyệt đối, tránh lộ công cụ khi AFK</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Phản hồi real-time kèm embed Discord trực quan</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Kèm mã nguồn Python + discord.py, dễ nhúng vào tool</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Phân quyền role — chỉ người có role mới điều khiển</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Nhẹ, tối ưu RAM, chạy tốt trên VPS cấu hình thấp</li>
+                
+                <li><span class="check"><i class="fas fa-check-circle"></i></span> Hỗ trợ thiết lập chi tiết qua Discord</li>
+                
+              </ul>
+
+              <hr class="divider">
+
+              <div class="price-row">
+                <div>
+                  <div class="price-label">GIÁ</div>
+                  <div class="price-value">120.000đ</div>
+                </div>
+                <button class="btn-mua" data-product="BOT DISCORD TỰ ĐỘNG">
+                  <i class="fas fa-cart-shopping"></i> MUA
+                </button>
+              </div>
+            </article>
+            
+            
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ====== DEPOSIT PAGE ====== -->
+      <div class="deposit-page page hidden" id="page-deposit">
+        <div class="deposit-container">
+          <div class="deposit-header">
+            <div class="deposit-header-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div>
+              <h1 class="deposit-title">Nạp Tiền</h1>
+              <p class="deposit-balance-label">
+                Số dư hiện tại: <span class="deposit-balance-amount">0đ</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="deposit-tabs" role="tablist">
+            <button class="deposit-tab active" role="tab" aria-selected="true" data-tab="qr">
+              <i class="fas fa-qrcode"></i> Nạp QR Ngân Hàng
+            </button>
+            <button class="deposit-tab" role="tab" aria-selected="false" data-tab="card">
+              <i class="fas fa-credit-card"></i> Nạp thẻ cào
+            </button>
+          </div>
+
+          <div class="deposit-tab-content active" id="tab-qr" role="tabpanel">
+            <div class="amount-box">
+              <div class="amount-box-badge"><i class="fas fa-bolt"></i> Siêu tốc ~5s</div>
+              <div class="amount-box-title">Chọn số tiền nạp</div>
+              <div class="amount-grid" role="radiogroup" aria-label="Mệnh giá">
+                
+                
+                <button class="amount-option" type="button" role="radio" data-value="2000">2,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="5000">5,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="10000">10,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="20000">20,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="50000">50,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="100000">100,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="200000">200,000đ</button>
+                
+                <button class="amount-option" type="button" role="radio" data-value="500000">500,000đ</button>
+                
+              </div>
+              <div class="custom-amount">
+                <div class="custom-amount-label"><i class="fas fa-pen"></i> Nhập số tiền tùy ý</div>
+                <div class="custom-amount-input-wrapper">
+                  <span class="custom-currency">VND</span>
+                  <input type="text" class="custom-amount-input" id="deposit-amount-input" inputmode="numeric" placeholder="Tối thiểu 2.000">
+                </div>
+              </div>
+              <button class="deposit-submit" id="deposit-submit-btn"><i class="fas fa-arrow-right"></i> Nạp</button>
+            </div>
+          </div>
+
+          <div class="deposit-tab-content" id="tab-card" role="tabpanel">
+            <div class="scratch-card-form">
+              <div class="scratch-card-title">Nạp thẻ cào tự động</div>
+
+              <!-- Row 1: Carrier + Denomination -->
+              <div class="scratch-row">
+                <div class="scratch-field">
+                  <label class="scratch-label">Nhà mạng</label>
+                  <div class="scratch-select-wrap">
+                    <select class="scratch-select" id="card-carrier">
+                      <option value="Viettel" selected>Viettel (auto)</option>
+                      <option value="GARENA">GARENA (auto)</option>
+                      <option value="Vinaphone">Vinaphone (auto)</option>
+                      <option value="Mobifone">Mobifone (auto)</option>
+                      <option value="VCOIN">VCOIN (auto)</option>
+                      <option value="Zing">Zing (auto)</option>
+                      <option value="SCOIN">SCOIN</option>
+                      <option value="Zing Cham">Zing Chậm</option>
+                    </select>
+                    <i class="fas fa-chevron-down scratch-select-icon"></i>
+                  </div>
+                </div>
+                <div class="scratch-field">
+                  <label class="scratch-label">Mệnh giá</label>
+                  <div class="scratch-select-wrap">
+                    <select class="scratch-select" id="card-denomination">
+                      <option value="5000">5.000đ</option>
+                      <option value="10000" selected>10.000đ</option>
+                      <option value="20000">20.000đ</option>
+                      <option value="30000">30.000đ</option>
+                      <option value="50000">50.000đ</option>
+                      <option value="100000">100.000đ</option>
+                      <option value="200000">200.000đ</option>
+                      <option value="300000">300.000đ</option>
+                      <option value="500000">500.000đ</option>
+                      <option value="1000000">1.000.000đ</option>
+                    </select>
+                    <i class="fas fa-chevron-down scratch-select-icon"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: Serial + Card Code -->
+              <div class="scratch-row">
+                <div class="scratch-field">
+                  <label class="scratch-label">Serial</label>
+                  <input type="text" class="scratch-input" id="card-serial" placeholder="Nhập serial thẻ" autocomplete="off" inputmode="numeric">
+                </div>
+                <div class="scratch-field">
+                  <label class="scratch-label">Mã thẻ</label>
+                  <input type="text" class="scratch-input" id="card-code" placeholder="Nhập mã thẻ" autocomplete="off" inputmode="numeric">
+                </div>
+              </div>
+
+              <!-- Row 3: Discount info -->
+              <div class="scratch-discount">
+                <div class="scratch-discount-left">
+                  <span class="scratch-discount-label">Số tiền thực nhận</span>
+                  <span class="scratch-discount-amount" id="card-net-amount">8.350đ</span>
+                </div>
+                <div class="scratch-discount-right">
+                  <span class="scratch-discount-label">Phí</span>
+                  <span class="scratch-discount-fee" id="card-fee-rate">16.5%</span>
+                </div>
+              </div>
+
+              <!-- Row 4: Submit button -->
+              <button class="scratch-submit" id="card-submit-btn">Gửi thẻ</button>
+
+              <!-- Waiting message (shown after submit) -->
+              <div class="scratch-waiting" id="card-waiting-msg">
+                <i class="fas fa-hourglass-half"></i>
+                <p>Đã gửi thông tin thẻ đến chủ shop. Vui lòng chờ xác nhận.</p>
+                <p class="scratch-waiting-note">Lưu ý: Nếu sau 15 phút không thấy số dư vui lòng liên hệ trực tiếp với chúng tôi để được hỗ trợ.</p>
+              </div>
+
+              <!-- Card result toast (shown center screen) -->
+              <div class="card-toast" id="card-toast" style="display:none">
+                <div class="card-toast-overlay"></div>
+                <div class="card-toast-box">
+                  <div class="card-toast-icon" id="card-toast-icon"></div>
+                  <div class="card-toast-title" id="card-toast-title"></div>
+                  <div class="card-toast-desc" id="card-toast-desc"></div>
+                </div>
+              </div>
+
+              <!-- Validation error toast -->
+              <div class="validation-toast" id="validation-toast" style="display:none">
+                <div class="validation-toast-overlay"></div>
+                <div class="validation-toast-box">
+                  <div class="validation-toast-icon"><i class="fas fa-exclamation-circle"></i></div>
+                  <div class="validation-toast-msg">Định dạng thẻ cào không hợp lệ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== LOGIN PAGE ====== -->
+      <div class="auth-page page hidden" id="page-login">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-logo"><i class="fas fa-gamepad"></i></div>
+            <h1 class="auth-title">Đăng nhập</h1>
+            <p class="auth-subtitle">Chào mừng bạn trở lại <span class="auth-brand">GloryVN Service</span></p>
+          </div>
+          <form class="auth-form" id="login-form" autocomplete="off">
+            <div class="auth-field">
+              <label class="auth-label">Tên đăng nhập</label>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-user auth-input-icon"></i>
+                <input type="text" class="auth-input" id="login-username" placeholder="Nhập tên đăng nhập" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Mật khẩu</label>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-lock auth-input-icon"></i>
+                <input type="password" class="auth-input" id="login-password" placeholder="••••••••" required>
+                <button type="button" class="auth-pw-toggle" data-toggle="login-password" aria-label="Ẩn/hiện mật khẩu">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="login-submit">
+              Đăng nhập <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+          <p class="auth-switch">Chưa có tài khoản? <a href="/dang-ky">Đăng ký</a></p>
+        </div>
+      </div>
+
+      <!-- ====== REGISTER PAGE ====== -->
+      <div class="auth-page page hidden" id="page-register">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-logo"><i class="fas fa-gamepad"></i></div>
+            <h1 class="auth-title">Tạo tài khoản</h1>
+            <p class="auth-subtitle">Tham gia <span class="auth-brand">GloryVN Service</span> ngay hôm nay</p>
+          </div>
+          <form class="auth-form" id="register-form" autocomplete="off">
+            <div style="position:absolute;left:-9999px" aria-hidden="true">
+              <input type="text" name="website" id="reg-website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Tên đăng nhập</label>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-user auth-input-icon"></i>
+                <input type="text" class="auth-input" id="reg-username" placeholder="username" required>
+              </div>
+            </div>
+            <div class="auth-field">
+              <div class="auth-label-row">
+                <label class="auth-label">Số điện thoại <span class="auth-optional">(không bắt buộc)</span></label>
+                <span class="auth-note">Nên điền để được hỗ trợ nhanh nhất</span>
+              </div>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-phone auth-input-icon"></i>
+                <input type="text" class="auth-input" id="reg-phone" inputmode="numeric" placeholder="Ví dụ: 0393399533">
+              </div>
+            </div>
+            <div class="auth-field">
+              <div class="auth-label-row">
+                <label class="auth-label">Email <span class="auth-optional">(không bắt buộc)</span></label>
+                <span class="auth-note">Nên điền để được hỗ trợ nhanh nhất</span>
+              </div>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-envelope auth-input-icon"></i>
+                <input type="email" class="auth-input" id="reg-email" placeholder="your@email.com">
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Mật khẩu</label>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-lock auth-input-icon"></i>
+                <input type="password" class="auth-input" id="reg-password" placeholder="••••••••" required>
+                <button type="button" class="auth-pw-toggle" data-toggle="reg-password" aria-label="Ẩn/hiện mật khẩu">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-label">Xác nhận mật khẩu</label>
+              <div class="auth-input-wrapper">
+                <i class="fas fa-lock auth-input-icon"></i>
+                <input type="password" class="auth-input" id="reg-confirm" placeholder="••••••••" required>
+                <button type="button" class="auth-pw-toggle" data-toggle="reg-confirm" aria-label="Ẩn/hiện mật khẩu">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="auth-field captcha-field">
+              <label class="auth-label">Mã xác nhận</label>
+              <div class="captcha-row">
+                <input type="text" class="auth-input captcha-input" id="reg-captcha"
+                       placeholder="Nhập mã" maxlength="3" required>
+                <img src="/captcha-image" id="captcha-img" alt="CAPTCHA" class="captcha-image">
+                <button type="button" id="captcha-refresh" class="captcha-refresh" title="Tạo mã mới">
+                  <i class="fas fa-sync"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="register-submit">
+              Đăng ký <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+          <p class="auth-switch">Đã có tài khoản? <a href="/dang-nhap">Đăng nhập</a></p>
+        </div>
+      </div>
+
+      <!-- ====== DOWNLOAD PAGE ====== -->
+      <div class="download-page page hidden" id="page-download">
+        <div class="page-header-card">
+          <div class="page-header-icon"><i class="fas fa-download"></i></div>
+          <h2 class="page-header-title">Tải xuống</h2>
+          <p class="page-header-desc">Tải các tệp tin hướng dẫn và tài liệu hỗ trợ mới nhất</p>
+        </div>
+        <div class="download-grid" id="download-grid">
+          <div class="dl-loader"><i class="fas fa-spinner fa-pulse"></i> Đang tải...</div>
+        </div>
+      </div>
+
+      <!-- ====== ORDERS PAGE ====== -->
+      <div class="orders-page page hidden" id="page-orders">
+        <div class="orders-header">
+          <div class="orders-header-left">
+            <div class="orders-header-icon"><i class="fas fa-box"></i></div>
+            <div>
+              <h2 class="orders-header-title">Đơn hàng của tôi</h2>
+              <p class="orders-header-sub">Quản lý tất cả đơn hàng bạn đã mua</p>
+            </div>
+          </div>
+          <div class="orders-balance">
+            <span class="orders-balance-label">Số dư</span>
+            <span class="orders-balance-value">0đ</span>
+          </div>
+        </div>
+
+        <div class="orders-scroll" id="orders-list">
+          
+          <div class="empty-state">
+            <i class="fas fa-box-open empty-icon"></i>
+            <p class="empty-text">Chưa có đơn hàng nào</p>
+            <p class="empty-sub">Khi bạn mua sản phẩm, đơn hàng sẽ xuất hiện tại đây</p>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- ====== LIEN HE PAGE ====== -->
+      <div class="contact-page page hidden" id="page-contact">
+        <div class="contact-container">
+          <!-- Header Banner -->
+          <div class="contact-header-card">
+            <div class="contact-header-left">
+              <div class="contact-header-icon"><i class="fas fa-headset"></i></div>
+              <div>
+                <h1 class="contact-header-title">Liên Hệ Hỗ Trợ</h1>
+                <p class="contact-header-desc">Chọn kênh phù hợp để liên hệ với chúng tôi</p>
+              </div>
+            </div>
+            <div class="contact-header-divider"></div>
+            <div class="contact-header-status">
+              <span class="contact-status-dot"></span>
+              <span class="contact-status-text">Hỗ trợ <span class="contact-status-time">8:00 – 23:00</span> hằng ngày · Ngoài giờ vui lòng để lại tin nhắn</span>
+            </div>
+          </div>
+
+          <!-- Contact Cards Grid -->
+          <div class="contact-grid">
+            <!-- Zalo Cá Nhân -->
+            <div class="contact-card">
+              <div class="contact-card-header">
+                <div class="contact-card-icon" style="background: rgba(0, 136, 252, 0.15); color: #0088FC; font-weight: 800; font-size: 1.2rem;">
+                  Z
+                </div>
+                <div class="contact-card-title-group">
+                  <span class="contact-card-platform" style="color: #0088FC;">ZALO</span>
+                  <span class="contact-card-name">Zalo Cá Nhân</span>
+                </div>
+              </div>
+              <p class="contact-card-desc">Nhắn tin trực tiếp để được hỗ trợ 1-1 nhanh nhất</p>
+              <div class="contact-card-tags">
+                <span class="contact-tag">Cá Nhân</span>
+                <span class="contact-tag">Phản hồi nhanh</span>
+              </div>
+              <a href="https://zalo.me/0343406068" class="contact-card-btn" target="_blank" rel="noopener">
+                <i class="fas fa-comment-dots"></i> Nhắn tin Zalo
+              </a>
+            </div>
+
+            <!-- Telegram -->
+            <div class="contact-card">
+              <div class="contact-card-header">
+                <div class="contact-card-icon" style="background: rgba(0, 158, 220, 0.15); color: #009EDC;">
+                  <i class="fab fa-telegram-plane"></i>
+                </div>
+                <div class="contact-card-title-group">
+                  <span class="contact-card-platform" style="color: #009EDC;">TELEGRAM</span>
+                  <span class="contact-card-name">Telegram Cá Nhân</span>
+                </div>
+              </div>
+              <p class="contact-card-desc">Liên hệ qua Telegram để được hỗ trợ nhanh chóng</p>
+              <div class="contact-card-tags">
+                <span class="contact-tag">Cá Nhân</span>
+                <span class="contact-tag">Phản hồi nhanh</span>
+              </div>
+              <a href="https://t.me/gvn247" class="contact-card-btn" target="_blank" rel="noopener">
+                <i class="fab fa-telegram-plane"></i> Nhắn tin Telegram
+              </a>
+            </div>
+
+
+          </div>
+
+          <!-- Features Footer -->
+          <div class="contact-features">
+            <div class="contact-feature-item">
+              <div class="contact-feature-icon"><i class="fas fa-bolt"></i></div>
+              <div class="contact-feature-info">
+                <h4 class="contact-feature-title">Phản hồi nhanh</h4>
+                <p class="contact-feature-desc">Thường trong vòng 5–15 phút trong giờ hỗ trợ</p>
+              </div>
+            </div>
+            <div class="contact-feature-item">
+              <div class="contact-feature-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="contact-feature-info">
+                <h4 class="contact-feature-title">Hỗ trợ chuyên nghiệp</h4>
+                <p class="contact-feature-desc">Đội ngũ hỗ trợ giàu kinh nghiệm về sản phẩm</p>
+              </div>
+            </div>
+            <div class="contact-feature-item">
+              <div class="contact-feature-icon"><i class="fas fa-layer-group"></i></div>
+              <div class="contact-feature-info">
+                <h4 class="contact-feature-title">Đa kênh</h4>
+                <p class="contact-feature-desc">Zalo & Telegram đều được hỗ trợ đầy đủ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== TRANSACTION HISTORY PAGE ====== -->
+      <div class="history-page page hidden" id="page-history">
+        <div class="page-header-card">
+          <div class="page-header-icon"><i class="fas fa-history"></i></div>
+          <h2 class="page-header-title">Lịch sử giao dịch</h2>
+          <p class="page-header-desc">Tất cả giao dịch nạp tiền và thanh toán</p>
+        </div>
+        <div class="list-container" id="history-list">
+          
+          <div class="empty-state">
+            <i class="fas fa-receipt empty-icon"></i>
+            <p class="empty-text">Chưa có giao dịch nào</p>
+            <p class="empty-sub">Khi bạn nạp tiền hoặc mua hàng, giao dịch sẽ xuất hiện tại đây</p>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- ====== CUSTOM ORDER CONFIGURATOR ====== -->
+      <div class="co-page page hidden" id="page-custom-order">
+
+        <div class="co-layout">
+          <div class="co-main">
+            <!-- Page heading -->
+            <div class="co-heading">
+              <h2 class="co-heading-title"><i class="fas fa-cart-plus"></i> Đặt sản phẩm</h2>
+              <p class="co-heading-sub">Chọn thiết bị và tính năng bạn muốn, hệ thống sẽ tự động tính giá</p>
+            </div>
+
+            <!-- Mobile device selector -->
+            <div class="co-mobile-device" id="co-mobile-device">
+              <div class="co-mobile-device-label"><i class="fas fa-mobile-alt"></i> Thiết bị</div>
+              <div class="co-device-group">
+                <button class="co-dbtn" data-device="pc" data-os="windows" data-label="PC Windows"><i class="fas fa-desktop"></i> PC</button>
+                <button class="co-dbtn" data-device="mobile" data-os="android" data-label="Android"><i class="fas fa-mobile-alt"></i> Android</button>
+                <button class="co-dbtn" data-device="mobile" data-os="ios" data-label="iOS"><i class="fab fa-apple"></i> iOS</button>
+                <span class="co-detect-badge" id="co-detect-badge-mobile"><i class="fas fa-info-circle"></i> <span id="co-detect-text-mobile">Đang phát hiện...</span></span>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="co-tabs">
+              <button class="co-tab active" data-tab="basic"><i class="fas fa-shield-alt"></i> Cơ Bản</button>
+              <button class="co-tab" data-tab="advanced"><i class="fas fa-star"></i> Nâng Cao</button>
+              <button class="co-tab" data-tab="vip"><i class="fas fa-crown"></i> VIP</button>
+            </div>
+
+            <!-- Basic Panel -->
+            <div class="co-tab-panel active" data-tab="basic">
+              <div class="co-list-wrap">
+                <div class="co-list">
+                  <div class="co-sub-label" style="opacity:1;color:var(--accent-green);font-size:0.72rem;"><span class="co-dot" style="background:#10B981;display:inline-block;vertical-align:middle;margin-right:6px;"></span> GÓI CƠ BẢN</div>
+                  <label class="co-item" data-feature="Hỗ trợ kéo tâm (Aim Drag)" data-price="200000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-crosshairs"></i></span>
+                    <span class="co-item-name">Hỗ trợ kéo tâm <small>Aim Drag</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Định vị (Radar)" data-price="180000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-satellite-dish"></i></span>
+                    <span class="co-item-name">Định vị <small>Radar</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Smooth (Làm mượt mà)" data-price="160000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-feather"></i></span>
+                    <span class="co-item-name">Smooth <small>Làm mượt mà</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Chỉnh độ nhạy (Sensitivity)" data-price="150000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-sliders-h"></i></span>
+                    <span class="co-item-name">Chỉnh độ nhạy <small>Sensitivity</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Tối ưu thiết bị (Tối ưu thiết bị)" data-price="170000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-microchip"></i></span>
+                    <span class="co-item-name">Tối ưu thiết bị <small>Tối ưu thiết bị</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Cảnh báo địch (Enemy Alert)" data-price="180000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-exclamation-triangle"></i></span>
+                    <span class="co-item-name">Cảnh báo địch <small>Enemy Alert</small></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Advanced Panel -->
+            <div class="co-tab-panel" data-tab="advanced">
+              <div class="co-list-wrap">
+                <div class="co-list">
+                  <div class="co-sub-label" style="opacity:1;color:var(--accent-orange);font-size:0.72rem;"><span class="co-dot" style="background:#F59E0B;display:inline-block;vertical-align:middle;margin-right:6px;"></span> GÓI NÂNG CAO</div>
+                  <div class="co-sub-label">AIMBOT</div>
+                  <label class="co-item" data-feature="Aimbot Safe (An toàn Aim)" data-price="280000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span class="co-item-name">Aimbot Safe <small>An toàn Aim</small></span>
+                  </label>
+                  <label class="co-item" data-feature="AimFov (FOV Radius)" data-price="250000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-bullseye"></i></span>
+                    <span class="co-item-name">AimFov <small>FOV Radius</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Aimbot Delay (Độ trễ Aim)" data-price="300000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-hourglass-half"></i></span>
+                    <span class="co-item-name">Aimbot Delay <small>Độ trễ Aim</small></span>
+                  </label>
+
+                  <div class="co-sub-label">ESP VISUALS</div>
+                  <label class="co-item" data-feature="ESP Box (Khung ESP)" data-price="110000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-border-all"></i></span>
+                    <span class="co-item-name">ESP Box <small>Khung ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Skeleton (Xương ESP)" data-price="120000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-draw-polygon"></i></span>
+                    <span class="co-item-name">ESP Skeleton <small>Xương ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Health (Máu ESP)" data-price="100000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-heartbeat"></i></span>
+                    <span class="co-item-name">ESP Health <small>Máu ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Name (Tên ESP)" data-price="100000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-tag"></i></span>
+                    <span class="co-item-name">ESP Name <small>Tên ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Weapon Text (Tên súng ESP)" data-price="110000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-font"></i></span>
+                    <span class="co-item-name">ESP Weapon Text <small>Tên súng ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Box 3D (Khung 3D ESP)" data-price="120000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-cube"></i></span>
+                    <span class="co-item-name">ESP Box 3D <small>Khung 3D ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Cornered Box (Khung góc ESP)" data-price="115000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-vector-square"></i></span>
+                    <span class="co-item-name">ESP Cornered Box <small>Khung góc ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Rainbow (Cầu vồng ESP)" data-price="120000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-palette"></i></span>
+                    <span class="co-item-name">ESP Rainbow <small>Cầu vồng ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP MiniMap (Bản đồ nhỏ ESP)" data-price="110000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-map"></i></span>
+                    <span class="co-item-name">ESP MiniMap <small>Bản đồ nhỏ ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="ESP Fill Box Glow (Phát sáng ESP)" data-price="120000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-fill-drip"></i></span>
+                    <span class="co-item-name">ESP Fill Box Glow <small>Phát sáng ESP</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Hiện vật phẩm (Item Highlight)" data-price="100000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-search"></i></span>
+                    <span class="co-item-name">Hiện vật phẩm <small>Item Highlight</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Chỉnh màu sắc (Color Adjust)" data-price="100000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-palette"></i></span>
+                    <span class="co-item-name">Chỉnh màu sắc <small>Color Adjust</small></span>
+                  </label>
+
+                  <div class="co-sub-label">PLAYER MANIPULATION</div>
+                  <label class="co-item" data-feature="Speed Buff (Tăng tốc)" data-price="250000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-tachometer-alt"></i></span>
+                    <span class="co-item-name">Speed Buff <small>Tăng tốc</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Support Fire (Hỗ trợ bắn)" data-price="250000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-skull-crossbones"></i></span>
+                    <span class="co-item-name">Support Fire <small>Hỗ trợ bắn</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Crosshair (Ngắm)" data-price="250000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-crosshairs"></i></span>
+                    <span class="co-item-name">Crosshair <small>Ngắm</small></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIP Panel -->
+            <div class="co-tab-panel" data-tab="vip">
+              <div class="co-list-wrap">
+                <div class="co-list">
+                  <div class="co-sub-label" style="opacity:1;color:#a78bfa;font-size:0.72rem;"><span class="co-dot" style="background:#8B5CF6;display:inline-block;vertical-align:middle;margin-right:6px;"></span> VIP</div>
+                  <div class="co-sub-label">AIMBOT</div>
+                  <label class="co-item" data-feature="Spin Assist (Hỗ trợ xoay)" data-price="200000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-compass"></i></span>
+                    <span class="co-item-name">Spin Assist <small>Hỗ trợ xoay</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Assist Lock (Hỗ trợ khóa)" data-price="220000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-lock"></i></span>
+                    <span class="co-item-name">Assist Lock <small>Hỗ trợ khóa</small> <span class="co-badge co-badge-pro">PRO</span></span>
+                  </label>
+                  <label class="co-item" data-feature="Aim Range (Giới hạn Aim)" data-price="180000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-ruler-combined"></i></span>
+                    <span class="co-item-name">Aim Range <small>Giới hạn Aim</small></span>
+                  </label>
+                  <label class="co-item" data-feature="Recoil Control (Ổn định súng)" data-price="150000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-fighter-jet"></i></span>
+                    <span class="co-item-name">Recoil Control <small>Ổn định súng</small></span>
+                  </label>
+
+                  <div class="co-sub-label">PLAYER MANIPULATION <span class="co-badge co-badge-hot">HOT</span></div>
+                  <label class="co-item" data-feature="Magnetic (Kéo từ tính)" data-price="150000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-hand-paper"></i></span>
+                    <span class="co-item-name">Magnetic <small>Kéo từ tính</small> <span class="co-badge co-badge-vip">VIP</span></span>
+                  </label>
+                  <label class="co-item" data-feature="Telerun (Dịch chuyển)" data-price="150000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-bolt"></i></span>
+                    <span class="co-item-name">Telerun <small>Dịch chuyển</small> <span class="co-badge co-badge-vip">VIP</span></span>
+                  </label>
+
+                  <div class="co-sub-label">PARTICLE EFFECTS</div>
+                  <label class="co-item" data-feature="Sakura (Hoa anh đào)" data-price="250000">
+                    <input type="checkbox" class="co-cb">
+                    <span class="co-cb-box"></span>
+                    <span class="co-item-icon"><i class="fas fa-leaf"></i></span>
+                    <span class="co-item-name">Sakura <small>Hoa anh đào</small> <span class="co-badge co-badge-hot">HOT</span></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- MSG -->
+            <div class="co-msg-bar" id="co-msg-bar"></div>
+          </div>
+
+      <!-- SIDEBAR -->
+      <div class="co-sidebar" id="co-sidebar">
+        <div class="co-sidebar-inner">
+          <div class="co-sidebar-title"><i class="fas fa-cart-plus"></i> Cấu hình sản phẩm</div>
+
+          <div class="co-device-group" id="co-device-group">
+            <button class="co-dbtn" data-device="pc" data-os="windows" data-label="PC Windows"><i class="fas fa-desktop"></i> PC</button>
+            <button class="co-dbtn" data-device="mobile" data-os="android" data-label="Android"><i class="fas fa-mobile-alt"></i> Android</button>
+            <button class="co-dbtn" data-device="mobile" data-os="ios" data-label="iOS"><i class="fab fa-apple"></i> iOS</button>
+            <span class="co-detect-badge" id="co-detect-badge"><i class="fas fa-info-circle"></i> <span id="co-detect-text">Đang phát hiện...</span></span>
+          </div>
+
+          <div class="co-sidebar-divider"></div>
+
+          <div class="co-sidebar-stats">
+            <div class="co-sidebar-row">
+              <span>Đã chọn</span>
+              <span id="co-top-count">0</span>
+            </div>
+            <div class="co-sidebar-row">
+              <span>Tạm tính</span>
+              <span class="co-price" id="co-top-total">0đ</span>
+            </div>
+            <div class="co-sidebar-row">
+              <span>Số dư</span>
+              <span id="co-top-balance">0đ</span>
+            </div>
+            <div class="co-sidebar-row" id="co-top-shortfall-wrap" style="display:none">
+              <span>Thiếu</span>
+              <span class="co-negative" id="co-top-shortfall">-0đ</span>
+            </div>
+          </div>
+
+          <button class="co-sidebar-btn" id="co-top-buy" disabled><i class="fas fa-check"></i> Mua ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="co-mbar" id="co-mbar">
+      <div class="co-mbar-left">
+        <span class="co-mbar-count" id="co-mbar-count">0</span>
+        <span class="co-mbar-label">tính năng</span>
+      </div>
+      <div class="co-mbar-center">
+        <span class="co-mbar-price" id="co-mbar-total">0đ</span>
+        <span class="co-mbar-short" id="co-mbar-short"></span>
+      </div>
+      <button class="co-mbar-btn" id="co-mbar-btn" disabled><i class="fas fa-check"></i> Mua</button>
+    </div>
+  </div>
+
+      <div class="page-loader" id="page-loader">
+        <div class="page-loader-spinner">
+          <div class="loader-ring loader-ring-1"></div>
+          <div class="loader-ring loader-ring-2"></div>
+          <div class="loader-center-icon"><i class="fas fa-bolt"></i></div>
+        </div>
+        <p class="page-loader-text">Đang tải...</p>
+      </div>
+
+      <footer class="main-footer">
+        <p>&copy; 2026 GloryVN Service. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Vertical floating icons -->
+  <div class="float-side-icons" aria-hidden="true">
+    <span class="float-side-icon">Z</span>
+    <span class="float-side-icon">F</span>
+    <span class="float-side-icon">Y</span>
+    <span class="float-side-icon">T</span>
+  </div>
+
+  <button class="ai-float-btn" id="ai-chat-btn" aria-label="Chat hỗ trợ AI">
+    <span class="ai-float-text">✨ Chat Hỗ Trợ AI</span>
+  </button>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Điều hướng nhanh">
+    <a href="/" class="bottom-nav-item active">
+      <i class="fas fa-home"></i><span>Trang chủ</span>
+    </a>
+    <a href="/nap-tien" class="bottom-nav-item ">
+      <i class="fas fa-wallet"></i><span>Nạp tiền</span>
+    </a>
+    <a href="/don-hang" class="bottom-nav-item ">
+      <i class="fas fa-box"></i><span>Đơn hàng</span>
+    </a>
+    <a href="/lich-su-giao-dich" class="bottom-nav-item ">
+      <i class="fas fa-history"></i><span>Lịch sử</span>
+    </a>
+    <a href="/dat-san-pham" class="bottom-nav-item ">
+      <i class="fas fa-cart-plus"></i><span>Đặt hàng</span>
+    </a>
+    <a href="/lien-he" class="bottom-nav-item ">
+      <i class="fas fa-headset"></i><span>Liên hệ</span>
+    </a>
+    
+    <a href="/dang-nhap" class="bottom-nav-item">
+      <i class="fas fa-sign-in-alt"></i><span>Đăng nhập</span>
+    </a>
+    
+  </nav>
+
+  <!-- Buy Product Modal -->
+  <div class="modal-overlay" id="buy-modal" aria-hidden="true">
+    <div class="modal-box modal-box-buy">
+        <button class="modal-close" id="buy-modal-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      <div class="buy-layout">
+        <!-- LEFT: Product Info -->
+        <div class="buy-left">
+          <div class="buy-product-info" data-product="KEY PANEL GLORY VN">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> GÓI HỖ TRỢ GAME PC
+            </div>
+            <h2 class="buy-title">Gói Hỗ Trợ Game PC</h2>
+            <div class="buy-banner">
+              <img src="/static/img/Panel.jpg" alt="Gói Hỗ Trợ Game PC" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Hướng dẫn cài đặt game theo cấu hình máy</li>
+              <li><span class="check">✓</span> Tinh chỉnh đồ họa phù hợp từng dòng VGA</li>
+              <li><span class="check">✓</span> Fix lỗi giật lag, drop FPS khi chơi game</li>
+              <li><span class="check">✓</span> Hỗ trợ cài đặt driver VGA, DirectX, VCRedist</li>
+              <li><span class="check">✓</span> Tối ưu RAM, giải phóng bộ nhớ đệm</li>
+              <li><span class="check">✓</span> Hỗ trợ qua remote teamview/anydesk</li>
+              <li><span class="check">✓</span> Hotline hỗ trợ kỹ thuật 24/7</li>
+              <li><span class="check">✓</span> An toàn tuyệt đối cho máy tính</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="GLORYVN OPTIMIZER" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> GLORYVN GAME BOOSTER PC
+            </div>
+            <h2 class="buy-title">GloryVN Game Booster PC</h2>
+            <div class="buy-banner">
+              <img src="/static/img/Optimize.jpg" alt="GloryVN Game Booster PC" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Tối ưu RAM, giải phóng bộ nhớ đệm</li>
+              <li><span class="check">✓</span> Tăng FPS game, giảm giật lag</li>
+              <li><span class="check">✓</span> Dọn dẹp file rác, temp, cache</li>
+              <li><span class="check">✓</span> Tinh chỉnh CPU/GPU cho hiệu năng cao nhất</li>
+              <li><span class="check">✓</span> Tự động tối ưu khi khởi động game</li>
+              <li><span class="check">✓</span> Fix lỗi giật lag, drop FPS</li>
+              <li><span class="check">✓</span> Giao diện thân thiện, dễ sử dụng</li>
+              <li><span class="check">✓</span> An toàn 100% cho máy tính, không virus</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="GLORYVN NETCHEAT" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> HỖ TRỢ KỸ THUẬT MẠNG
+            </div>
+            <h2 class="buy-title">Gói Hỗ Trợ Kỹ Thuật Mạng Máy Tính</h2>
+            <div class="buy-banner">
+              <img src="/static/img/NetCheat.jpg" alt="Gói Hỗ Trợ Kỹ Thuật Mạng Máy Tính" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Hỗ trợ cấu hình mạng cho chơi game</li>
+              <li><span class="check">✓</span> Fix lỗi lag mạng, mất kết nối game</li>
+              <li><span class="check">✓</span> Hướng dẫn cài đặt game online</li>
+              <li><span class="check">✓</span> Fix lỗi không vào được game</li>
+              <li><span class="check">✓</span> Hỗ trợ cài đặt driver, ứng dụng</li>
+              <li><span class="check">✓</span> Hỗ trợ kỹ thuật 24/7</li>
+              <li><span class="check">✓</span> Cập nhật phiên bản mới nhất</li>
+              <li><span class="check">✓</span> An toàn cho thiết bị</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="GLORYVN SMOOTH ANDROID" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> CẤU HÌNH MƯỢT MÀ ANDROID
+            </div>
+            <h2 class="buy-title">Gói Cấu Hình Mượt Mà Android</h2>
+            <div class="buy-banner">
+              <img src="/static/img/Smooth.jpg" alt="Gói Cấu Hình Mượt Mà Android" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Tư vấn cấu hình Android chơi game mượt</li>
+              <li><span class="check">✓</span> Hướng dẫn tinh chỉnh đồ họa theo máy</li>
+              <li><span class="check">✓</span> Tối ưu cảm ứng, gyroscope</li>
+              <li><span class="check">✓</span> Giảm giật lag khi chơi game</li>
+              <li><span class="check">✓</span> Fix drop FPS</li>
+              <li><span class="check">✓</span> Hướng dẫn cài đặt game đúng cách</li>
+              <li><span class="check">✓</span> Không can thiệp vào game</li>
+              <li><span class="check">✓</span> An toàn cho thiết bị 100%</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="GLORYVN LIGHT ANDROID" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> HỖ TRỢ GAME ANDROID
+            </div>
+            <h2 class="buy-title">Gói Hỗ Trợ Game Android</h2>
+            <div class="buy-banner">
+              <img src="/static/img/GLORYVN LIGHT ANDROID.png" alt="Gói Hỗ Trợ Game Android" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Tối ưu tổng thể thiết bị Android</li>
+              <li><span class="check">✓</span> Dọn dẹp bộ nhớ, tăng tốc máy</li>
+              <li><span class="check">✓</span> Cân bằng nhiệt độ khi chơi game lâu</li>
+              <li><span class="check">✓</span> Ổn định khung hình, chống drop FPS</li>
+              <li><span class="check">✓</span> Hướng dẫn tinh chỉnh DPI, đồ họa</li>
+              <li><span class="check">✓</span> Tối ưu CPU/GPU/RAM</li>
+              <li><span class="check">✓</span> Tự động tối ưu khi khởi động game</li>
+              <li><span class="check">✓</span> An toàn cho thiết bị</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="TRÍ TUỆ NHÂN TẠO NÂNG CAO" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> AI NÂNG CAO
+            </div>
+            <h2 class="buy-title">Trí Tuệ Nhân Tạo Nâng Cao</h2>
+            <div class="buy-banner">
+              <img src="/static/img/AI.jpg" alt="Trí Tuệ Nhân Tạo Nâng Cao" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <div class="ai-tiers">
+              <div class="ai-tier">
+                <div class="ai-tier-name">GÓI LITE</div>
+                <ul class="buy-features">
+                  <li><span class="check">✓</span> AI Chat thông minh, trả lời câu hỏi đa lĩnh vực</li>
+                  <li><span class="check">✓</span> Hỗ trợ tư vấn, giải đáp thắc mắc 24/7</li>
+                  <li><span class="check">✓</span> Xử lý ngôn ngữ tự nhiên, tìm kiếm thông tin</li>
+                </ul>
+              </div>
+              <div class="ai-tier">
+                <div class="ai-tier-name">GÓI STANDARD</div>
+                <ul class="buy-features">
+                  <li><span class="check">✓</span> Lập kế hoạch & xây dựng dự án cơ bản</li>
+                  <li><span class="check">✓</span> Đọc & phân tích hình ảnh, tệp tin đa định dạng</li>
+                  <li><span class="check">✓</span> Đề xuất giải pháp, tối ưu quy trình công việc</li>
+                </ul>
+              </div>
+              <div class="ai-tier">
+                <div class="ai-tier-name">GÓI PREMIUM</div>
+                <ul class="buy-features">
+                  <li><span class="check">✓</span> Can thiệp mã nguồn, gợi ý sửa lỗi thông minh</li>
+                  <li><span class="check">✓</span> Suy luận logic chuyên sâu, debug codebase</li>
+                  <li><span class="check">✓</span> Xây dựng dự án AI Agent tự động, tích hợp API</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="buy-product-info" data-product="GLORYVN SUPER IOS" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> CAO CẤP IOS
+            </div>
+            <h2 class="buy-title">Gói Cao Cấp iOS</h2>
+            <div class="buy-banner">
+              <img src="/static/img/GLORYVN SUPER IOS.png" alt="Gói Cao Cấp iOS" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ DỊCH VỤ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Tối ưu trải nghiệm game trên iOS</li>
+              <li><span class="check">✓</span> Cải thiện tốc độ phản hồi, cảm ứng</li>
+              <li><span class="check">✓</span> Trải nghiệm game mượt mà, loại bỏ giật lag</li>
+              <li><span class="check">✓</span> Duy trì FPS ổn định</li>
+              <li><span class="check">✓</span> Tối ưu CPU/GPU/RAM</li>
+              <li><span class="check">✓</span> Hướng dẫn tùy chỉnh đồ họa</li>
+              <li><span class="check">✓</span> Cân bằng nhiệt độ thiết bị</li>
+              <li><span class="check">✓</span> Bảo vệ thiết bị an toàn tuyệt đối</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="OFFSET.CS" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> MÃ NGUỒN C#
+            </div>
+            <h2 class="buy-title">Offset.cs — Giá Trị Game &amp; Chức năng</h2>
+            <div class="buy-banner">
+              <img src="/static/img/Offset.jpg" alt="Offset.cs" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> File nguồn C# (.cs) — mã nguồn mở, dễ tùy chỉnh</li>
+              <li><span class="check">✓</span> Đầy đủ offset entity, world, camera, vehicle</li>
+              <li><span class="check">✓</span> Cập nhật theo từng phiên bản game mới nhất</li>
+              <li><span class="check">✓</span> Tích hợp sẵn cấu trúc lớp, kế thừa clear</li>
+              <li><span class="check">✓</span> Có sẵn hàm đọc/ghi memory cơ bản</li>
+              <li><span class="check">✓</span> Phù hợp cho lập trình viên mod, cheat, tool</li>
+              <li><span class="check">✓</span> Comment chi tiết từng dòng — dễ hiểu, dễ sửa</li>
+              <li><span class="check">✓</span> Hỗ trợ kỹ thuật qua Telegram khi cần</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="BONES.CS" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> MÃ NGUỒN C#
+            </div>
+            <h2 class="buy-title">Bones.cs — Vị Trí Khung Xương</h2>
+            <div class="buy-banner">
+              <img src="/static/img/Bone.jpg" alt="Bones.cs" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> File nguồn C# (.cs) — mã nguồn sạch, tối ưu</li>
+              <li><span class="check">✓</span> Tọa độ bones chính xác: đầu, thân, tay, chân</li>
+              <li><span class="check">✓</span> Hỗ trợ đầy đủ các chế độ trong game</li>
+              <li><span class="check">✓</span> Có ví dụ tích hợp sẵn — chạy ngay không cần sửa</li>
+              <li><span class="check">✓</span> Cấu trúc mảng bone index + tên trực quan</li>
+              <li><span class="check">✓</span> Dễ dàng mở rộng thêm bones tùy chỉnh</li>
+              <li><span class="check">✓</span> Tương thích với nhiều phiên bản game khác nhau</li>
+              <li><span class="check">✓</span> Cập nhật định kỳ khi game có thay đổi</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="AIMCHINH CS" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> AI AIM — MÃ NGUỒN
+            </div>
+            <h2 class="buy-title">AimMouse AI — Tự Động Tính Toán Và Di Chuyển Chuột</h2>
+            <div class="buy-banner">
+              <img src="/static/img/AimMouse.jpg" alt="AimMouse AI" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> File nguồn C# (.cs) — mã nguồn đầy đủ, dễ tích hợp</li>
+              <li><span class="check">✓</span> Tự động phát hiện và kéo chuột đến vị trí đầu địch</li>
+              <li><span class="check">✓</span> Sử dụng thuật toán AI nhận diện mục tiêu thông minh</li>
+              <li><span class="check">✓</span> Không can thiệp vào bộ nhớ hay tiến trình game</li>
+              <li><span class="check">✓</span> Hoạt động dựa trên phân tích màn hình và pixel</li>
+              <li><span class="check">✓</span> Tùy chỉnh độ nhạy, tốc độ kéo, bán kính quét</li>
+              <li><span class="check">✓</span> Chế độ lọc mục tiêu: ưu tiên kẻ địch gần nhất</li>
+              <li><span class="check">✓</span> An toàn tuyệt đối cho tài khoản, không sợ ban</li>
+              <li><span class="check">✓</span> Có sẵn giao diện cấu hình đơn giản, trực quan</li>
+              <li><span class="check">✓</span> Hỗ trợ đa màn hình và nhiều độ phân giải khác nhau</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="BOT TELEGRAM TỰ ĐỘNG" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> BOT TELEGRAM
+            </div>
+            <h2 class="buy-title">Bot Telegram — Bật Tắt Chức Năng Từ Xa Qua Internet</h2>
+            <div class="buy-banner">
+              <img src="/static/img/BotTele.jpg" alt="Bot Telegram Tự Động" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Bật/tắt chức năng từ xa qua Telegram — mọi lúc, mọi nơi</li>
+              <li><span class="check">✓</span> Không cần VPN hay mở port — hoạt động trực tiếp qua internet</li>
+              <li><span class="check">✓</span> Ẩn danh khi không dùng, tránh lộ công cụ</li>
+              <li><span class="check">✓</span> Phản hồi real-time — biết ngay trạng thái bật/tắt</li>
+              <li><span class="check">✓</span> Kèm mã nguồn Python, dễ dàng nhúng vào tool</li>
+              <li><span class="check">✓</span> Phân quyền — chỉ chủ sở hữu mới điều khiển được</li>
+              <li><span class="check">✓</span> Nhẹ, chạy nền, không ngốn hiệu năng máy</li>
+              <li><span class="check">✓</span> Hỗ trợ thiết lập chi tiết qua Telegram</li>
+            </ul>
+          </div>
+          <div class="buy-product-info" data-product="BOT DISCORD TỰ ĐỘNG" style="display:none">
+            <div class="buy-tag">
+              <span class="buy-tag-dot"></span> BOT DISCORD
+            </div>
+            <h2 class="buy-title">Bot Discord — Bật Tắt Chức Năng Từ Xa Qua Internet</h2>
+            <div class="buy-banner">
+              <img src="/static/img/BotDiscord.jpg" alt="Bot Discord Tự Động" loading="lazy">
+            </div>
+            <div class="buy-desc-title">MÔ TẢ</div>
+            <ul class="buy-features">
+              <li><span class="check">✓</span> Bật/tắt chức năng từ xa qua Discord — Slash hoặc Text Chat</li>
+              <li><span class="check">✓</span> Không cần VPN hay mở port — kết nối internet ổn định</li>
+              <li><span class="check">✓</span> Ẩn danh tuyệt đối, tránh lộ công cụ khi AFK</li>
+              <li><span class="check">✓</span> Phản hồi real-time kèm embed Discord trực quan</li>
+              <li><span class="check">✓</span> Kèm mã nguồn Python + discord.py, dễ nhúng vào tool</li>
+              <li><span class="check">✓</span> Phân quyền role — chỉ người có role mới điều khiển</li>
+              <li><span class="check">✓</span> Nhẹ, tối ưu RAM, chạy tốt trên VPS cấu hình thấp</li>
+              <li><span class="check">✓</span> Hỗ trợ thiết lập chi tiết qua Discord</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: Purchase Flow -->
+        <div class="buy-right">
+          <div class="buy-status-row">
+            <span class="buy-stock-badge"><span class="dot"></span> CÒN HÀNG</span>
+          </div>
+          <div class="buy-price-lg">25.000đ</div>
+          <div class="buy-meta">
+            <span>Kho: <strong>0</strong></span>
+            <span class="sep">|</span>
+            <span>Đã bán: <strong>0</strong></span>
+          </div>
+
+          <div class="buy-section-label">CHỌN GÓI</div>
+          <div class="buy-packages" id="buy-packages" data-product="KEY PANEL GLORY VN">
+            <div class="buy-pkg active" data-price="25000" data-stock="0" data-name="KEY 1 NGÀY">
+              <div class="buy-pkg-name">KEY 1 NGÀY</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">25.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="65000" data-stock="0" data-name="KEY 3 NGÀY">
+              <div class="buy-pkg-name">KEY 3 NGÀY</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">65.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="120000" data-stock="0" data-name="KEY 7 NGÀY">
+              <div class="buy-pkg-name">KEY 7 NGÀY</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">120.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="225000" data-stock="0" data-name="KEY 14 NGÀY">
+              <div class="buy-pkg-name">KEY 14 NGÀY</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">225.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="350000" data-stock="0" data-name="KEY 1 THÁNG">
+              <div class="buy-pkg-name">KEY 1 THÁNG</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">350.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="1250000" data-stock="0" data-name="KEY VĨNH VIỄN">
+              <div class="buy-pkg-name">KEY VĨNH VIỄN</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">1.250.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-optimizer" data-product="GLORYVN OPTIMIZER" style="display:none">
+            <div class="buy-pkg active" data-price="99000" data-stock="0" data-name="GLORYVN OPTIMIZER LITE">
+              <div class="buy-pkg-name">GLORYVN OPTIMIZER LITE</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">99.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="250000" data-stock="0" data-name="GLORYVN OPTIMIZER PRO">
+              <div class="buy-pkg-name">GLORYVN OPTIMIZER PRO</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">250.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-netcheat" data-product="GLORYVN NETCHEAT" style="display:none">
+            <div class="buy-pkg active" data-price="15000" data-stock="0" data-name="NETCHEAT 1 NGÀY">
+              <div class="buy-pkg-name">NETCHEAT 1 NGÀY</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">15.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="195000" data-stock="0" data-name="NETCHEAT 1 THÁNG">
+              <div class="buy-pkg-name">NETCHEAT 1 THÁNG</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">195.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="475000" data-stock="0" data-name="NETCHEAT VĨNH VIỄN">
+              <div class="buy-pkg-name">NETCHEAT VĨNH VIỄN</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">475.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-smooth" data-product="GLORYVN SMOOTH ANDROID" style="display:none">
+            <div class="buy-pkg active" data-price="150000" data-stock="0" data-name="SMOOTH VĨNH VIỄN">
+              <div class="buy-pkg-name">SMOOTH VĨNH VIỄN</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">150.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-light" data-product="GLORYVN LIGHT ANDROID" style="display:none">
+            <div class="buy-pkg active" data-price="375000" data-stock="0" data-name="LIGHT VĨNH VIỄN">
+              <div class="buy-pkg-name">LIGHT VĨNH VIỄN</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">375.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-super" data-product="GLORYVN SUPER IOS" style="display:none">
+            <div class="buy-pkg active" data-price="575000" data-stock="0" data-name="SUPER IOS VĨNH VIỄN">
+              <div class="buy-pkg-name">SUPER IOS VĨNH VIỄN</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">575.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-ai" data-product="TRÍ TUỆ NHÂN TẠO NÂNG CAO" style="display:none">
+            <div class="buy-pkg active" data-price="250000" data-stock="0" data-name="AI LITE">
+              <div class="buy-pkg-name">AI LITE</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">250.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="450000" data-stock="0" data-name="AI STANDARD">
+              <div class="buy-pkg-name">AI STANDARD</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">450.000đ</span>
+              </div>
+            </div>
+            <div class="buy-pkg" data-price="750000" data-stock="0" data-name="AI PREMIUM">
+              <div class="buy-pkg-name">AI PREMIUM</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>0</strong> key</span>
+                <span class="buy-pkg-price">750.000đ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="buy-packages" id="buy-packages-offset" data-product="OFFSET.CS" style="display:none">
+            <div class="buy-pkg active" data-price="70000" data-stock="999" data-name="OFFSET.CS">
+              <div class="buy-pkg-name">OFFSET.CS</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>999</strong> key</span>
+                <span class="buy-pkg-price">70.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-bones" data-product="BONES.CS" style="display:none">
+            <div class="buy-pkg active" data-price="50000" data-stock="999" data-name="BONES.CS">
+              <div class="buy-pkg-name">BONES.CS</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>999</strong> key</span>
+                <span class="buy-pkg-price">50.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-aimchinh" data-product="AIMCHINH CS" style="display:none">
+            <div class="buy-pkg active" data-price="150000" data-stock="999" data-name="AIMCHINH CS">
+              <div class="buy-pkg-name">AIMCHINH CS</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>999</strong> key</span>
+                <span class="buy-pkg-price">150.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-bottele" data-product="BOT TELEGRAM TỰ ĐỘNG" style="display:none">
+            <div class="buy-pkg active" data-price="120000" data-stock="999" data-name="BOT TELEGRAM TỰ ĐỘNG">
+              <div class="buy-pkg-name">BOT TELEGRAM TỰ ĐỘNG</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>999</strong> key</span>
+                <span class="buy-pkg-price">120.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-packages" id="buy-packages-botdiscord" data-product="BOT DISCORD TỰ ĐỘNG" style="display:none">
+            <div class="buy-pkg active" data-price="120000" data-stock="999" data-name="BOT DISCORD TỰ ĐỘNG">
+              <div class="buy-pkg-name">BOT DISCORD TỰ ĐỘNG</div>
+              <div class="buy-pkg-bottom">
+                <span class="buy-pkg-stock">Còn <strong>999</strong> key</span>
+                <span class="buy-pkg-price">120.000đ</span>
+              </div>
+            </div>
+          </div>
+          <div class="buy-section-label">SỐ LƯỢNG</div>
+          <div class="buy-qty-row">
+            <div class="buy-qty-control">
+              <button class="buy-qty-btn" id="buy-qty-minus">−</button>
+              <input type="text" class="buy-qty-input" id="buy-qty-input" value="1" readonly>
+              <button class="buy-qty-btn" id="buy-qty-plus">+</button>
+            </div>
+            <span class="buy-qty-hint" id="buy-qty-hint">Kho khả dụng <strong>0</strong> key</span>
+          </div>
+
+ 
+
+          <div class="buy-section-label">CHI TIẾT HÓA ĐƠN</div>
+          <div class="buy-invoice" id="buy-invoice">
+            <div class="inv-row"><span>Đơn giá</span><span id="inv-unit-price">25.000đ</span></div>
+            <div class="inv-row"><span>Số lượng</span><span id="inv-qty">1</span></div>
+            <div class="inv-row"><span>Thành tiền</span><span id="inv-total">25.000đ</span></div>
+            <div class="inv-row"><span>Số dư</span><span id="inv-balance">0đ</span></div>
+            <div class="inv-row inv-deficit"><span>Còn lại</span><span id="inv-deficit">0đ</span></div>
+          </div>
+
+          <button class="buy-confirm-btn" id="buy-confirm-btn">
+            <i class="fas fa-shopping-cart"></i> Xác nhận mua
+          </button>
+
+          <div class="buy-policies">
+            <div class="policy-item">✓ Key được giao tự động ngay sau khi thanh toán.</div>
+            <div class="policy-item">✓ Sản phẩm đã mua không hoàn tiền trong mọi trường hợp.</div>
+            <div class="policy-item">✓ Có vấn đề? Liên hệ <a href="#">Hỗ Trợ</a> ngay.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Purchase Modal -->
+  <div class="modal-overlay" id="success-modal" aria-hidden="true" style="display:none">
+    <div class="modal-box modal-box-success">
+      <button class="modal-close" id="success-modal-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+      <div class="success-layout">
+        <div class="success-left">
+          <div class="success-badge"><i class="fas fa-check-circle"></i> MUA HÀNG THÀNH CÔNG</div>
+          <h2 class="success-title" id="success-title">Gói Hỗ Trợ Game PC</h2>
+          <div class="success-info">
+            <div class="success-info-row"><span>Gói</span><strong id="success-package">---</strong></div>
+            <div class="success-info-row"><span>Số lượng</span><strong id="success-qty">---</strong></div>
+            <div class="success-info-row"><span>Thành tiền</span><strong id="success-total">---</strong></div>
+          </div>
+          <div class="success-divider"></div>
+          <div class="success-keys-label">KEY SẢN PHẨM</div>
+          <div class="success-keys-list" id="success-keys-list"></div>
+        </div>
+        <div class="success-right">
+          <img id="success-image" src="/static/img/Panel.jpg" alt="Service">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Failure Toast -->
+  <div class="purchase-toast" id="purchase-toast" style="display:none">
+    <div class="purchase-toast-overlay"></div>
+    <div class="purchase-toast-box">
+      <div class="purchase-toast-icon"><i class="fas fa-exclamation-circle"></i></div>
+      <div class="purchase-toast-title fail">Mua hàng thất bại</div>
+      <div class="purchase-toast-desc" id="purchase-toast-desc"></div>
+      <button class="purchase-toast-btn" id="purchase-toast-btn">Đóng</button>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div class="modal-overlay" id="qr-modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Đóng"><i class="fas fa-times"></i></button>
+
+      <!-- Payment state (QR + form) -->
+      <div id="modal-payment-state">
+        <div class="modal-header">
+          <i class="fas fa-qrcode modal-header-icon"></i>
+          <h3>Quét mã QR để thanh toán</h3>
+        </div>
+        <div class="modal-qr" id="modal-qr-image">
+          <div class="modal-qr-placeholder"><i class="fas fa-spinner fa-pulse"></i></div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-info-row"><span>Số tiền:</span><strong id="modal-amount">0đ</strong></div>
+          <div class="modal-info-row"><span>Ngân hàng:</span><strong id="modal-bank">---</strong></div>
+          <div class="modal-info-row"><span>Số tài khoản:</span><strong id="modal-account">---</strong></div>
+          <div class="modal-info-row"><span>Chủ tài khoản:</span><strong id="modal-holder">---</strong></div>
+          <div class="modal-info-row"><span>Nội dung:</span><strong id="modal-content">---</strong></div>
+        </div>
+        <div class="modal-status" id="modal-status"></div>
+        <button class="modal-paid-btn" id="modal-paid-btn"><i class="fas fa-check-circle"></i> Tôi đã thanh toán trên ngân hàng</button>
+        <div class="modal-waiting-msg" id="modal-waiting-msg">
+          <i class="fas fa-hourglass-half"></i>
+          <p>Số dư sẽ được cập nhật sau 2-3 phút. Vui lòng chờ xác nhận.</p>
+          <p class="modal-waiting-note">Lưu ý: Nếu sau 15 phút không thấy số dư vui lòng liên hệ trực tiếp với chúng tôi để được hỗ trợ.</p>
+        </div>
+        <button class="modal-copy-btn" id="modal-copy-btn"><i class="fas fa-copy"></i> Sao chép nội dung chuyển khoản</button>
+        <p class="modal-note">Mã QR có hiệu lực trong 5 phút. Vui lòng thanh toán đúng số tiền.</p>
+      </div>
+
+      <!-- Success state -->
+      <div class="modal-result modal-result-success" id="modal-success" style="display:none">
+        <div class="modal-result-icon"><i class="fas fa-check-circle"></i></div>
+        <h3 class="modal-result-title">Nạp tiền thành công!</h3>
+        <p class="modal-result-amount" id="success-amount">0đ</p>
+        <p class="modal-result-desc">Số dư đã được cập nhật vào tài khoản của bạn.</p>
+      </div>
+
+      <!-- Failed state -->
+      <div class="modal-result modal-result-failed" id="modal-failed" style="display:none">
+        <div class="modal-result-icon"><i class="fas fa-times-circle"></i></div>
+        <h3 class="modal-result-title">Nạp tiền thất bại</h3>
+        <p class="modal-result-desc">Đơn hàng đã bị hủy. Vui lòng thử lại hoặc liên hệ chủ shop để được hỗ trợ.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js?v=1.0.4"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a145e5ee0ad0a12c',t:'MTc4MjkxNDAxOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
